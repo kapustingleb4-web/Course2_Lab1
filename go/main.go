@@ -158,7 +158,6 @@ func main() {
 	case "MLEN":
 		fmt.Println(getOrCreateA(db.Arrays, name).Length())
 
-	// --- ОДНОСВЯЗНЫЙ СПИСОК (F) ---
 	case "FPUSH_FRONT":
 		getOrCreateF(db.ForwardLists, name).PushFront(val)
 		saveAndSay("FPUSH_FRONT ok")
@@ -192,7 +191,6 @@ func main() {
 	case "FGET":
 		fmt.Println(getOrCreateF(db.ForwardLists, name).Find(val))
 
-	// --- ДВУСВЯЗНЫЙ СПИСОК (L) ---
 	case "LPUSH_FRONT":
 		getOrCreateD(db.DoublyLists, name).PushFront(val)
 		saveAndSay("LPUSH_FRONT ok")
@@ -226,7 +224,6 @@ func main() {
 	case "LGET":
 		fmt.Println(getOrCreateD(db.DoublyLists, name).Find(val))
 
-	// --- СТЕК / ОЧЕРЕДЬ ---
 	case "SPUSH":
 		getOrCreateS(db.Stacks, name).Push(val)
 		saveAndSay("SPUSH ok")

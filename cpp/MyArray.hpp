@@ -24,7 +24,7 @@ public:
     string get(int index) const;
     int length() const;
     void print() const;
-    
+
     string* get_raw_data() const { return data; }
     void set_from_array(const string* arr, int count);
 };

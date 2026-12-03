@@ -127,21 +127,17 @@ void AVLTree::print() const {
     inorder(root);
 }
 
-// НОВЫЕ МЕТОДЫ ДЛЯ КРАСИВОГО ВЫВОДА
 void AVLTree::printTreeRec(Node* node, int space) const {
     if (node == nullptr) return;
 
     space += 5;
 
-    // Сначала правое поддерево
     printTreeRec(node->right, space);
 
-    // Печатаем узел
     cout << "\n";
     for (int i = 5; i < space; i++) cout << " ";
     cout << node->key << "(h:" << node->height << ")";
 
-    // Потом левое
     printTreeRec(node->left, space);
 }
 

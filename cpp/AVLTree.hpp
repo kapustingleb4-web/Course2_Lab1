@@ -29,9 +29,8 @@ private:
     void inorder(Node* root) const;
     void clear(Node* root);
     void toVector(Node* root, vector<int>& v) const;
-    
-    // Новый вспомогательный метод для рисования
-    void printTreeRec(Node* node, int space) const; 
+
+    void printTreeRec(Node* node, int space) const;
 
 public:
     AVLTree();
@@ -39,10 +38,10 @@ public:
     void insert(int key);
     void remove(int key);
     bool find(int key) const;
-    
-    void print() const;       // Старый вывод (просто числа: 10 20 30)
-    void printTree() const;   // НОВЫЙ вывод (красивая ёлочка)
-    
+
+    void print() const;
+    void printTree() const;
+
     vector<int> getData() const;
     void setData(const vector<int>& d);
 };

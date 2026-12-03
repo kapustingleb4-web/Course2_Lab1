@@ -46,7 +46,6 @@ int main(int argc, char* argv[]) {
             if (db.trees.count(name))  { cout << "Tree '" << name << "':\n"; db.trees[name].printTree(); cout << "\n"; found = true; }
             if (!found) cerr << "Error: Container '" << name << "' not found\n";
         }
-        // МАССИВ
         else if (cmd == "MPUSH") { db.arrays[name].push_back(val); db.saveToFile(filename); }
         else if (cmd == "MINSERT") { db.arrays[name].insert_at(stoi(val), val2); db.saveToFile(filename); }
         else if (cmd == "MGET") { cout << db.arrays[name].get(stoi(val)) << "\n"; }
@@ -54,8 +53,7 @@ int main(int argc, char* argv[]) {
         else if (cmd == "MDEL_AT") { db.arrays[name].remove_at(stoi(val)); db.saveToFile(filename); }
         else if (cmd == "MDEL_VALUE") { db.arrays[name].remove_by_value(val); db.saveToFile(filename); }
         else if (cmd == "MLEN") { cout << db.arrays[name].length() << "\n"; }
-        
-        // ОДНОСВЯЗНЫЙ СПИСОК
+
         else if (cmd == "FPUSH_FRONT") { db.fLists[name].push_front(val); db.saveToFile(filename); }
         else if (cmd == "FPUSH_BACK") { db.fLists[name].push_back(val); db.saveToFile(filename); }
         else if (cmd == "FINSERT_BEFORE_VAL") { db.fLists[name].insert_before_value(val, val2); db.saveToFile(filename); }
@@ -68,7 +66,6 @@ int main(int argc, char* argv[]) {
         else if (cmd == "FDEL_AFTER") { db.fLists[name].remove_after_value(val); db.saveToFile(filename); }
         else if (cmd == "FGET") { cout << (db.fLists[name].find(val) ? "TRUE" : "FALSE") << "\n"; }
 
-        // ДВУСВЯЗНЫЙ СПИСОК
         else if (cmd == "LPUSH_FRONT") { db.dLists[name].push_front(val); db.saveToFile(filename); }
         else if (cmd == "LPUSH_BACK") { db.dLists[name].push_back(val); db.saveToFile(filename); }
         else if (cmd == "LINSERT_BEFORE_VAL") { db.dLists[name].insert_before_value(val, val2); db.saveToFile(filename); }
@@ -81,7 +78,6 @@ int main(int argc, char* argv[]) {
         else if (cmd == "LDEL_AFTER") { db.dLists[name].remove_after_value(val); db.saveToFile(filename); }
         else if (cmd == "LGET") { cout << (db.dLists[name].find(val) ? "TRUE" : "FALSE") << "\n"; }
 
-        // СТЕК / ОЧЕРЕДЬ / ДЕРЕВО
         else if (cmd == "SPUSH") { db.stacks[name].push(val); db.saveToFile(filename); }
         else if (cmd == "SPOP") { cout << db.stacks[name].pop() << "\n"; db.saveToFile(filename); }
         else if (cmd == "QPUSH") { db.queues[name].push(val); db.saveToFile(filename); }
@@ -89,7 +85,7 @@ int main(int argc, char* argv[]) {
         else if (cmd == "TINSERT") { db.trees[name].insert(stoi(val)); db.saveToFile(filename); }
         else if (cmd == "TDEL") { db.trees[name].remove(stoi(val)); db.saveToFile(filename); }
         else if (cmd == "TGET") { cout << (db.trees[name].find(stoi(val)) ? "TRUE" : "FALSE") << "\n"; }
-        
+
         else { cerr << "Unknown command\n"; }
 
     } catch (exception& e) {

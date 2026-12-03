@@ -97,7 +97,6 @@ bool ForwardList::find(const string& val) const {
 
 int ForwardList::getSize() const { return size; }
 
-
 void ForwardList::print() const {
     Node* cur = head;
     while (cur) { cout << cur->data << " -> "; cur = cur->next; }
